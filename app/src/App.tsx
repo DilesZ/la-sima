@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Enemy, Reel, ShopItem } from "./rogue/types";
 import type { Rogue } from "./rogue/useRogue";
 import { useRogue } from "./rogue/useRogue";
@@ -143,8 +143,47 @@ function Encounter({
 
 function Battle({ g }: { g: Rogue }) {
   const battle = g.battle;
+  const [preview, setPreview] = useState<Reel[] | null>(null);
+  const [rolling, setRolling] = useState(false);
+  const timer = useRef(0);
+  const timeout = useRef(0);
+
+  useEffect(
+    () => () => {
+      window.clearInterval(timer.current);
+      window.clearTimeout(timeout.current);
+    },
+    [],
+  );
+
   if (!battle) return null;
+
   const last = battle.log.slice(-3);
+  const face = preview ?? g.reels;
+
+  const handleSpin = () => {
+    if (rolling) return;
+    const pool = g.run.loadout;
+    if (pool.length === 0) return;
+
+    setRolling(true);
+    setPreview([]);
+    timer.current = window.setInterval(() => {
+      setPreview(
+        Array.from(
+          { length: 3 },
+          () => pool[Math.floor(Math.random() * pool.length)],
+        ),
+      );
+    }, 70);
+
+    timeout.current = window.setTimeout(() => {
+      window.clearInterval(timer.current);
+      setPreview(null);
+      setRolling(false);
+      g.spin();
+    }, 620);
+  };
 
   return (
     <section>
@@ -180,15 +219,27 @@ function Battle({ g }: { g: Rogue }) {
       <div className="mt-4 rounded-2xl border border-line bg-ink-2 p-5">
         <div className="grid grid-cols-3 gap-2">
           {[0, 1, 2].map((i) => {
-            const reel = g.reels[i];
+            const reel = face[i];
             return (
               <div
                 key={i}
                 className={`grid h-24 place-items-center rounded-xl border text-5xl ${
-                  reel ? "border-human/30 bg-human/5" : "border-line bg-ink-3"
+                  rolling
+                    ? "border-line bg-ink-3"
+                    : reel
+                      ? "border-human/30 bg-human/5"
+                      : "border-line bg-ink-3"
                 }`}
               >
-                <span className={reel ? "animate-pop leading-none" : "font-display text-2xl text-dim"}>
+                <span
+                  className={
+                    reel
+                      ? rolling
+                        ? "leading-none opacity-80"
+                        : "animate-pop leading-none"
+                      : "font-display text-2xl text-dim"
+                  }
+                >
                   {reel ? REEL_ICON[reel] : "?"}
                 </span>
               </div>
@@ -197,12 +248,16 @@ function Battle({ g }: { g: Rogue }) {
         </div>
         <button
           type="button"
-          onClick={g.spin}
-          className="mt-4 w-full rounded-xl bg-human px-4 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-90"
+          onClick={handleSpin}
+          disabled={rolling}
+          className="mt-4 w-full rounded-xl bg-human px-4 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
         >
-          girar
+          {rolling ? "girando…" : "girar"}
         </button>
-        <div className="mt-4 space-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+        <div
+          aria-live="polite"
+          className="mt-4 space-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim"
+        >
           {last.length === 0 ? (
             <p>los rodillos esperan.</p>
           ) : (

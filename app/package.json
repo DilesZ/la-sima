@@ -12,7 +12,8 @@
     "lint": "tsc --noEmit",
     "content:check": "node scripts/validate-content.mjs && node scripts/validate-rogue.mjs",
     "content:rogue": "node scripts/validate-rogue.mjs",
-    "content:gen": "node scripts/generate-content.mjs"
+    "content:gen": "node scripts/generate-content.mjs",
+    "content:gen:rogue": "node scripts/generate-rogue.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

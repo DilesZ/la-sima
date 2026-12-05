@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const file = join(root, "content", "rogue", "bestiary.json");
+const file = process.argv[2]
+  ? resolve(process.argv[2])
+  : join(root, "content", "rogue", "bestiary.json");
 
 const REELS = new Set(["daga", "escudo", "moneda", "pocion", "reliquia"]);
 const KINDS = new Set(["reel", "heal", "max-hp"]);
 
-function validate(data) {
+export function validateRogue(data) {
   const errors = [];
   const add = (msg) => errors.push(msg);
 
@@ -115,7 +117,7 @@ try {
   process.exit(1);
 }
 
-const errors = validate(data);
+const errors = validateRogue(data);
 if (errors.length > 0) {
   console.error(`${errors.length} error(es) en bestiary.json:`);
   for (const error of errors) console.error(`  - ${error}`);
