@@ -10,7 +10,7 @@ _Actualizar al cerrar cada sesión. Es la memoria entre sesiones._
 
 ## Hecho
 - [x] llama.cpp b13004 instalado (Vulkan en WinGet + build CUDA 12.4 en `tools/llama-cuda`)
-- [x] Modelo Qwen4-35B-A3B UD-IQ3_XXS descargado
+- [~] Descarga de Qwen4-35B-A3B UD-IQ3_XXS en curso (~28.7 GB; mmproj ya está)
 - [x] Esqueleto de trabajo (AGENTS/PLAN/PROGRESS/docs/tasks/scripts)
 
 ## Siguiente
