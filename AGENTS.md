@@ -8,7 +8,8 @@ El proyecto vive en git, en los tests y en estos archivos, no en el chat.
 - GPU: RTX 3060 12 GB (CUDA0). La iGPU AMD se ignora.
 - RAM: 32 GB DDR5-6000. Un solo GPU: **no lances agentes en paralelo**.
 - Servidor: `http://127.0.0.1:8080/v1`, alias `qwen4-35b-a3b`.
-- Arranque: `.\scripts\start-qwen4.ps1`
+- Arranque: `.\scripts\start-qwen4.cmd` (el `.ps1` directo está bloqueado por la
+  política de ejecución de Windows).
 
 ## Protocolo de sesión (obligatorio)
 1. Lee `PROGRESS.md` y `PLAN.md`.
@@ -29,10 +30,17 @@ El proyecto vive en git, en los tests y en estos archivos, no en el chat.
 - Entrega diffs, no ensayos.
 
 ## Comandos
-- Servidor: `.\scripts\start-qwen4.ps1` (añade `-Reasoning off` para respuestas rápidas)
-- Test: `TODO` — rellenar al definir el stack en la tarea 0.3
-- Build: `TODO`
-- Lint: `TODO`
+Todo lo de la app se ejecuta desde `app/`.
+
+- Servidor: `.\scripts\start-qwen4.cmd` (añade `-Reasoning off` para respuestas rápidas)
+- Dev: `npm run dev`
+- Test: `npm test`
+- Build: `npm run build`
+- Lint: `npm run lint` (= `tsc --noEmit`)
+- Validar contenido: `npm run content:check`
+- Generar contenido: `npm run content:gen`
+
+Si PowerShell bloquea `npm.ps1`, usa `cmd /c "npm ..."` o el `.cmd`.
 
 ## Presupuesto de contexto por tarea
 | Parte | Tokens |
