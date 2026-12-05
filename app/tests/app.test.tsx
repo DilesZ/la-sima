@@ -28,4 +28,24 @@ describe("run", () => {
     const next = screen.queryByRole("button", { name: /continuar/i });
     expect(spin ?? next).toBeTruthy();
   });
+
+  it("retoma la run guardada al recargar", async () => {
+    const user = userEvent.setup();
+    const first = render(<App />);
+
+    await user.click(screen.getByRole("button", { name: /descender/i }));
+    await user.click(screen.getByRole("button", { name: /agente/i }));
+    const before = screen.queryByRole("button", { name: /girar/i })
+      ? "battle"
+      : "reveal";
+
+    first.unmount();
+    render(<App />);
+
+    if (before === "battle") {
+      expect(screen.getByRole("button", { name: /girar/i })).toBeTruthy();
+    } else {
+      expect(screen.getByText(/revelación|victoria/i)).toBeTruthy();
+    }
+  });
 });

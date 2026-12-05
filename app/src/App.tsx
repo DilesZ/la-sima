@@ -365,10 +365,10 @@ function useShare(g: Rogue) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     const text = [
-      `La sima · ${g.run.room}/${g.rooms.length} salas`,
-      `${g.run.spared} almas salvadas · ${g.run.exposed} agentes vistos`,
+      `La sima · ${g.run.status === "won" ? "victoria" : "caída"} · ${g.run.room}/${g.rooms.length} salas`,
+      `${g.run.spared} almas salvadas · ${g.run.exposed} agentes vistos · ${g.run.mistakes} errores`,
       `${g.run.hp}/${g.run.maxHp} vida · ${g.run.gold} oro`,
-      "elultimohumano.pages.dev",
+      window.location.origin,
     ].join("\n");
     try {
       await navigator.clipboard.writeText(text);

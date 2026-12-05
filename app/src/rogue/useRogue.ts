@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { resolveRead, resolveTurn, startBattle } from "./combat";
 import { runEnemies, shopItems } from "./content";
 import { randomSeed, spinReels } from "./rng";
@@ -56,8 +56,37 @@ const initialState = (): State => ({
   seed: 0,
 });
 
+const STORAGE_KEY = "sima-run-v1";
+
+/** Recupera una run a medias. Devuelve null si no hay nada válido o ya terminó. */
+function loadSaved(): State | null {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as State;
+    if (!saved || !saved.run || !Array.isArray(saved.rooms)) return null;
+    if (saved.phase === "intro" || saved.phase === "end") return null;
+    if (!Array.isArray(saved.shop) || saved.shop.length === 0) return null;
+    return saved;
+  } catch {
+    return null;
+  }
+}
+
 export function useRogue(): Rogue {
-  const [state, setState] = useState<State>(initialState);
+  const [state, setState] = useState<State>(() => loadSaved() ?? initialState());
+
+  useEffect(() => {
+    try {
+      if (state.phase === "intro" || state.phase === "end") {
+        window.localStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      /* sin almacenamiento: la run vive solo en memoria */
+    }
+  }, [state]);
 
   const start = useCallback(() => {
     const seed = randomSeed();
