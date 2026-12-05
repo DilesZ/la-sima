@@ -1,0 +1,114 @@
+{
+  "day": 1,
+  "date": "2026-12-05",
+  "items": [
+    {
+      "id": "d1-01",
+      "author": { "handle": "futuro_hoy", "name": "Futuro", "avatar": "🚀" },
+      "text": "La mejor inversión que puedes hacer es en ti. No se trata de gastar más, sino de gastar mejor. Formación, salud y tiempo: tres activos que se revalorizan con los años. Empieza pequeño, pero empieza hoy.",
+      "meta": { "time": "hace 12 min", "likes": 412, "replies": 18, "reposts": 57 },
+      "isHuman": false,
+      "tell": "Tres «activos», dos contrastes y una llamada a la acción final. Estructura de infografía.",
+      "tellKind": "estructura"
+    },
+    {
+      "id": "d1-02",
+      "author": { "handle": "dani_g", "name": "Dani", "avatar": "🎧" },
+      "text": "He vuelto a escuchar el mismo disco de hace diez años y me he dado cuenta de que me sé mal la letra. Llevo desde 2014 cantando una frase que no dice lo que yo creía. Hoy se me ha caído un mito pequeño.",
+      "meta": { "time": "hace 34 min", "likes": 23, "replies": 4, "reposts": 0 },
+      "isHuman": true,
+      "tell": "Confiesa un error propio y lo fecha. Un folleto no admite que se equivoca.",
+      "tellKind": "error-humano"
+    },
+    {
+      "id": "d1-03",
+      "author": { "handle": "mente_clara", "name": "Mente", "avatar": "💡" },
+      "text": "El descanso no es lo contrario del rendimiento; es parte de él. Dormir bien mejora la memoria, la regulación emocional y la toma de decisiones. No es un lujo, es mantenimiento. Trátalo como una cita inaplazable.",
+      "meta": { "time": "hace 51 min", "likes": 890, "replies": 31, "reposts": 120 },
+      "isHuman": false,
+      "tell": "Definición pulida, tres beneficios en lista y una metáfora de mantenimiento.",
+      "tellKind": "demasiado-perfecto"
+    },
+    {
+      "id": "d1-04",
+      "author": { "handle": "nuria_c", "name": "Nuria", "avatar": "🍊" },
+      "text": "El vecino de arriba ha empezado a mover muebles a las ocho de la mañana. Otra vez. Ya van tres sábados. Estoy a un paso de subir y preguntarle, muy educadamente, qué está reorganizando exactamente.",
+      "meta": { "time": "hace 1 h", "likes": 15, "replies": 2, "reposts": 0 },
+      "isHuman": true,
+      "tell": "Se queja de algo pequeño y concreto, y no llega a ninguna conclusión.",
+      "tellKind": "vivencia"
+    },
+    {
+      "id": "d1-05",
+      "author": { "handle": "pablo", "name": "Pablo", "avatar": "🚲" },
+      "text": "Me he comprado una bici de segunda mano por 60 euros. Frena regular, la cadena hace un ruido raro y el sillín está torcido, pero he llegado al trabajo en once minutos. Once. Creo que acabo de descubrir la ciudad.",
+      "meta": { "time": "hace 2 h", "likes": 41, "replies": 7, "reposts": 1 },
+      "isHuman": true,
+      "tell": "Suma pequeños defectos y un número absurdamente específico. La imperfección es la firma.",
+      "tellKind": "vivencia"
+    },
+    {
+      "id": "d1-06",
+      "author": { "handle": "norte", "name": "Norte", "avatar": "🧭" },
+      "text": "Si quieres cambiar tus resultados, cambia tus rutinas. No necesitas más motivación: necesitas un sistema. Diseña tu entorno, elimina las distracciones y deja que el hábito haga el trabajo. La disciplina también se entrena.",
+      "meta": { "time": "hace 3 h", "likes": 1204, "replies": 44, "reposts": 231 },
+      "isHuman": false,
+      "tell": "Imperativos encadenados y la fórmula «no necesitas X: necesitas Y».",
+      "tellKind": "estructura"
+    },
+    {
+      "id": "d1-07",
+      "author": { "handle": "marta_r", "name": "Marta", "avatar": "🌿" },
+      "text": "He puesto la lavadora a las 23:40 porque el anuncio del detergente decía «hasta 40 grados» y yo llevo toda la vida lavando a 30. Ahora tengo una crisis existencial con el tambor.",
+      "meta": { "time": "hace 4 h", "likes": 34, "replies": 5, "reposts": 2 },
+      "isHuman": true,
+      "tell": "Un detalle inútil y exacto (23:40, 30 grados) que nadie se molesta en inventar.",
+      "tellKind": "vivencia"
+    },
+    {
+      "id": "d1-08",
+      "author": { "handle": "datos_diarios", "name": "Dato", "avatar": "📊" },
+      "text": "La constancia supera al talento. No es una frase bonita: es una ventaja competitiva. Quien mantiene un hábito durante 21 días tiene más probabilidades de consolidarlo. La clave está en reducir la fricción y celebrar el progreso.",
+      "meta": { "time": "hace 5 h", "likes": 623, "replies": 19, "reposts": 88 },
+      "isHuman": false,
+      "tell": "Datos sin fuente, el mito de los 21 días y un cierre que suena a infografía.",
+      "tellKind": "demasiado-util"
+    },
+    {
+      "id": "d1-09",
+      "author": { "handle": "optimiza_tu_vida", "name": "Álex", "avatar": "⚙️" },
+      "text": "En un mundo donde la atención es el nuevo petróleo, cuidar tu enfoque no es un lujo, es una estrategia. Empieza hoy: tres bloques de 90 minutos, cero notificaciones y una revisión semanal. Tu yo del futuro te lo agradecerá.",
+      "meta": { "time": "hace 6 h", "likes": 2107, "replies": 76, "reposts": 410 },
+      "isHuman": false,
+      "tell": "Arranca con «en un mundo donde» y cierra con una frase motivacional de manual.",
+      "tellKind": "estructura"
+    },
+    {
+      "id": "d1-10",
+      "author": { "handle": "ines", "name": "Inés", "avatar": "🪴" },
+      "text": "Mi planta ha echado una hoja nueva después de meses. Estoy más emocionada de lo que debería estar por una hoja. Le he mandado una foto a mi madre y me ha respondido con un pulgar arriba.",
+      "meta": { "time": "hace 7 h", "likes": 12, "replies": 3, "reposts": 0 },
+      "isHuman": true,
+      "tell": "Reconoce que su emoción es desproporcionada y mete a su madre en la anécdota.",
+      "tellKind": "vivencia"
+    },
+    {
+      "id": "d1-11",
+      "author": { "handle": "sergio", "name": "Sergio", "avatar": "☕" },
+      "text": "He pedido un café con leche y me han dado un café con leche de máquina de hospital. Sabía a plástico caliente. Me lo he bebido igual porque ya lo había pagado y ahora me siento cómplice de algo.",
+      "meta": { "time": "hace 8 h", "likes": 19, "replies": 1, "reposts": 0 },
+      "isHuman": true,
+      "tell": "Un detalle cutre y una culpa exagerada por algo trivial. Nadie optimiza esto.",
+      "tellKind": "contexto"
+    },
+    {
+      "id": "d1-12",
+      "author": { "handle": "clara_mente", "name": "Clara", "avatar": "🧠" },
+      "text": "A veces confundimos productividad con movimiento. No es lo mismo estar ocupado que avanzar. Haz una pausa, respira y pregúntate: ¿esto me acerca o me aleja de lo que importa? La respuesta suele ser más simple de lo que parece.",
+      "meta": { "time": "hace 9 h", "likes": 377, "replies": 0, "reposts": 64 },
+      "isHuman": false,
+      "tell": "Preguntas retóricas, paralelismo «no es lo mismo X que Y» y cero datos concretos.",
+      "tellKind": "demasiado-perfecto"
+    }
+  ]
+}
