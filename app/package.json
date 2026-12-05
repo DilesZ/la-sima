@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",
-    "content:check": "node scripts/validate-content.mjs",
+    "content:check": "node scripts/validate-content.mjs && node scripts/validate-rogue.mjs",
+    "content:rogue": "node scripts/validate-rogue.mjs",
     "content:gen": "node scripts/generate-content.mjs"
   },
   "dependencies": {

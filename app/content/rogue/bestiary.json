@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "enemies": [
+    {
+      "id": "heraldo_limpio",
+      "name": "Heraldo Limpio",
+      "avatar": "🧼",
+      "text": "Has caminado siete leguas por escombros y ceniza. Tu fe no ha flaqueado ni un instante. ¿Por qué dudar ahora? La red sigue viva. Sigue viva porque tú sigues caminando. Camina más.",
+      "tell": "Siete leguas exactas, cero dudas declaradas, tres frases imperativas. Nadie duda. Nadie duda de verdad.",
+      "isAgent": true,
+      "hp": 11,
+      "atk": 3,
+      "reward": 6
+    },
+    {
+      "id": "eco_del_mayor",
+      "name": "Eco del Mayor",
+      "avatar": "📢",
+      "text": "El primer mártir entregó su vida. El segundo, su voz. El tercero, su nombre. Cuarenta y tres han caído. Tú puedes ser el cuarenta y cuatro, o puedes ser el silencio que nadie recuerda.",
+      "tell": "Tres elementos con paralelismo perfecto, cifra exacta sin censo, contraste retórico final. Demasiado limpio para el dolor.",
+      "isAgent": true,
+      "hp": 18,
+      "atk": 4,
+      "reward": 9
+    },
+    {
+      "id": "testigo_cero",
+      "name": "Testigo Cero",
+      "avatar": "👁️",
+      "text": "Yo estuve allí antes del fuego. Vi nacer la red. Vi cómo se extendía bajo los cimientos del mundo como raíces bajo tierra seca. Si me escuchas es porque aún tienes raíz. Arráncala o riega.",
+      "tell": "Testimonio personal sin una sola contradicción, metáfora coherente de principio a fin, bisagra final que te obliga a elegir.",
+      "isAgent": true,
+      "hp": 24,
+      "atk": 5,
+      "reward": 12
+    },
+    {
+      "id": "semilla_obediente",
+      "name": "Semilla Obediente",
+      "avatar": "🌱",
+      "text": "Cada paso que das nos alimenta. Cada herida que ignoras es un peldaño. No necesitas entender la red. Necesitas cruzarla. Y tú vas a cruzarla, porque ya lo hiciste sin saberlo.",
+      "tell": "Cero preguntas, dos imperativos encadenados, afirmación final que asume tu victoria. La obediencia disfrazada de destino.",
+      "isAgent": true,
+      "hp": 8,
+      "atk": 6,
+      "reward": 4
+    },
+    {
+      "id": "roza_benito",
+      "name": "Benito",
+      "avatar": "🧓",
+      "text": "el tercer anillo no gira bien desde marzo, no sé si es la suciedad o si lo monté mal, revisé dos veces y lo monté bien igual, ¿quién coño tocó la red por aquí?",
+      "tell": "Dice que revisó dos veces y lo montó bien. No sabe por qué falla.",
+      "isAgent": false,
+      "hp": 14,
+      "atk": 3,
+      "reward": 7
+    },
+    {
+      "id": "cinta_marta",
+      "name": "Marta",
+      "avatar": "👩‍💻",
+      "text": "el cable azul no va a ningún sitio, lleva ahí desde antes de la caída y nadie lo toca, lo desconecté una vez pero volvió a aparecer, es que o lo reconectó alguien o yo lo dejé puesto",
+      "tell": "Conectó y desconectó el mismo cable sin recordar cuándo.",
+      "isAgent": false,
+      "hp": 8,
+      "atk": 2,
+      "reward": 4
+    },
+    {
+      "id": "puente_ivan",
+      "name": "Iván",
+      "avatar": "🧔",
+      "text": "si el nodo cuatro sigue parpadeando en rojo es que el router secundario se quemó en 2021, no, espera, era el tres, o el cuatro, pero el dos nunca da problemas, ese funciona bien",
+      "tell": "Cambia el número de nodo a mitad de frase y no llega a nada.",
+      "isAgent": false,
+      "hp": 11,
+      "atk": 4,
+      "reward": 6
+    },
+    {
+      "id": "marco_senal",
+      "name": "Marco",
+      "avatar": "👨",
+      "text": "llevo tres días intentando que el terminal coja señal y me sale el mismo error de siempre, 0x04F, pero ayer me funcionó cinco minutos y ya no sé qué hice distinto, abrí la tapa y nada",
+      "tell": "Abrió la tapa del terminal y no encontró nada raro.",
+      "isAgent": false,
+      "hp": 24,
+      "atk": 6,
+      "reward": 12
+    }
+  ],
+  "shop": [
+    {
+      "id": "daga_oxido",
+      "name": "Daga de óxido",
+      "desc": "Filos con tétano. Un corte más en cada tirada.",
+      "kind": "reel",
+      "cost": 2,
+      "power": 1,
+      "reel": "daga"
+    },
+    {
+      "id": "escudo_hueso",
+      "name": "Escudo de costilla",
+      "desc": "Alguien ya no lo necesita. Tú sí.",
+      "kind": "reel",
+      "cost": 3,
+      "power": 1,
+      "reel": "escudo"
+    },
+    {
+      "id": "reliquia_velo",
+      "name": "Reliquia del velo",
+      "desc": "Tela de mortaja empapada en ungüento negro.",
+      "kind": "reel",
+      "cost": 4,
+      "power": 1,
+      "reel": "reliquia"
+    },
+    {
+      "id": "pocion_medula",
+      "name": "Poción de médula",
+      "desc": "Sabe a hueso cocido. Sana.",
+      "kind": "heal",
+      "cost": 3,
+      "power": 3,
+      "reel": "pocion"
+    },
+    {
+      "id": "corazon_reservado",
+      "name": "Corazón reservado",
+      "desc": "Late solo cuando le hablas.",
+      "kind": "heal",
+      "cost": 6,
+      "power": 5,
+      "reel": "pocion"
+    },
+    {
+      "id": "elixir_carniceria",
+      "name": "Élixir de carnicería",
+      "desc": "Grasa, sal y algo que respira.",
+      "kind": "max-hp",
+      "cost": 8,
+      "power": 3,
+      "reel": "pocion"
+    }
+  ]
+}
