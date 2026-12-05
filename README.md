@@ -1,0 +1,57 @@
+# local-ai workspace
+
+Espacio de trabajo para construir proyectos con **Qwen4-35B-A3B** en local
+(RTX 3060 12 GB + 32 GB RAM), usando estado externalizado en vez de contexto
+gigante.
+
+## Arranque rápido
+
+```powershell
+# 1. Descargar el modelo (solo la primera vez, ~29 GB)
+.\scripts\download-model.ps1
+
+# 2. Arrancar el servidor OpenAI-compatible
+.\scripts\start-qwen4.ps1
+
+# 3. Comprobar
+curl.exe http://127.0.0.1:8080/v1/models
+```
+
+El modelo queda expuesto en `http://127.0.0.1:8080/v1` con alias
+`qwen4-35b-a3b`. `opencode.json` ya lo declara como provider `qwen4-local`.
+
+## Estructura
+
+| Ruta | Para qué |
+|---|---|
+| `AGENTS.md` | Contrato que lee el agente en cada sesión |
+| `PLAN.md` | Hitos y tareas con criterio de aceptación |
+| `PROGRESS.md` | Estado entre sesiones (hecho / siguiente / mediciones) |
+| `docs/ARCHITECTURE.md` | Mapa de módulos e invariantes |
+| `docs/adr/` | Decisiones de arquitectura |
+| `tasks/_TEMPLATE.md` | Plantilla de brief de tarea |
+| `scripts/` | Arranque del servidor y descarga del modelo |
+| `models/`, `tools/`, `cache/` | Pesos y binarios (ignorados por git) |
+
+## Modelo
+
+- **Qwen4-35B-A3B**, Apache 2.0 (dic 2026).
+- Quant **UD-IQ3_XXS**: 17.2 GB en memoria sin el engram, 94.8 % de la calidad BF16.
+- El engram (11.5 GB) vive en el NVMe y se lee bajo demanda con
+  `--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`.
+- Reparto: ~21 de 40 capas de expertos en GPU, el resto en RAM.
+
+## Ajustes útiles
+
+```powershell
+.\scripts\start-qwen4.ps1 -Reasoning off   # sin thinking: mucho más rápido
+.\scripts\start-qwen4.ps1 -Ctx 32768       # menos KV cache
+.\scripts\start-qwen4.ps1 -CpuMoe 24       # más expertos en RAM (si falta VRAM)
+.\scripts\start-qwen4.ps1 -CpuMoe 14       # más expertos en GPU (si sobra VRAM)
+```
+
+## Método de trabajo
+
+No se mete el proyecto en el contexto. Se trabaja en tareas de un commit:
+brief corto → cambio mínimo → test → actualizar `PROGRESS.md`. Ver
+`docs/adr/0001-estado-externalizado.md`.
