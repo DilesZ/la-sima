@@ -24,16 +24,22 @@ _Actualizar al cerrar cada sesión. Es la memoria entre sesiones._
 - [x] 0.4 Comandos build/test/lint documentados en `AGENTS.md`
 - [x] 1.1–1.9 Puzzle diario jugable (feed, voto, revelación, racha, share)
 - [x] 2.1 Pivote a roguelite: ADR-0003 + Hito 2 en `PLAN.md`
+- [x] 2.2 Motor puro: `resolveSpin`, `resolveTurn`, `resolveRead` + RNG semillado
+- [x] 2.3 Run: salas, HP/oro, victoria/derrota
+- [x] 2.4 Tienda y loadout (reel / heal / max-hp)
+- [x] 2.5 Bestiario Qwen4 (8 encuentros 4/4 + 6 objetos), validador y
+      `content:gen:rogue` en tres tandas (~50 s, valida antes de escribir)
+- [x] 2.6 UI de combate con giro animado (620 ms) y registro de turnos
+- [x] 2.7 UI de lectura humano/agente con revelación de la pista
+- [x] 2.8 UI de tienda y resumen de run (salas, oro, almas, agentes, errores)
+- [x] 2.9 Persistencia en `localStorage` y compartir con el origen real
 - [x] Deploy preparado: `app/vercel.json` + sección en `README.md`
 - [x] Verificación de usabilidad de Qwen4 (contenido y código)
 
 ## Siguiente
-- [ ] 2.2 Motor puro: `resolveSpin`, `resolveTurn`, `resolveRead` + tests
-- [ ] 2.3 Run: salas, HP/oro, victoria/derrota + tests
-- [ ] 2.4 Tienda y loadout + tests
-- [ ] 2.5 Contrato de contenido + validador + generador Qwen4
-- [ ] 2.6–2.9 UI del roguelite, persistencia y share
-- [ ] 2.10–2.11 Pulido, deploy y E2E
+- [ ] 2.10 Pulido móvil, a11y y deploy (bloqueado: falta repo en GitHub)
+- [ ] 2.11 E2E del flujo completo (requiere Playwright: ADR antes)
+- [ ] Reproducir la run con RNG semillado (hoy el giro usa `Math.random`)
 
 ## Mediciones
 | Fecha | Ctx | Prefill tok/s | Decode tok/s | Notas |
@@ -43,15 +49,18 @@ _Actualizar al cerrar cada sesión. Es la memoria entre sesiones._
 
 | Build | JS | CSS | Tests |
 |---|---|---|---|
-| prod | 235 KB (74,8 KB gzip) | 15,9 KB (4,1 KB gzip) | 22 verdes |
+| prod | 241 KB (75,7 KB gzip) | 19,9 KB (4,6 KB gzip) | 58 verdes |
 
 ## Dudas abiertas
 - **Legibilidad de la pista.** Si el `tell` no permite razonar, el juego es azar.
   Hay que validar que las pistas distinguen de verdad humanos de agentes.
-- Equilibrio inicial: HP 12, dado 3/escudo 2/moneda 1/poción 2, reliquia x2.
-  Se ajustará con tests y playtesting.
+  Primer indicio: los 4 agentes del bestiario delatan paralelismo y cifras
+  exactas; los 4 humanos se corrigen a mitad de frase. La pista se muestra
+  tras decidir, así que el jugador aprende el patrón con las runs.
+- Equilibrio: HP 12, daga 3/escudo 2/moneda 1/poción 2, reliquia x2.
+  Sin playtesting aún: el combate dura ~2 turnos contra 8-24 de vida.
 - Nombre del roguelite. Provisional: «El último humano: la sima».
-- Dominio y hosting final (Vercel para empezar; Cloudflare Pages si hay picos).
+- Hosting final (Vercel para empezar; Cloudflare Pages si hay picos).
 
 ## Decisiones
 - ADR-0001: estado externalizado y tareas de un commit

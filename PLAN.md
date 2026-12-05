@@ -48,14 +48,14 @@ run. Contenido generado offline con Qwen4; sitio estático y gratis.
 | ID | Tarea | Aceptación | Estado |
 |---|---|---|---|
 | 2.1 | Diseño + ADR | ADR-0003 y Hito 2 en `PLAN.md` | [x] |
-| 2.2 | Motor puro: rodillos + combate + lectura | Tests de `resolveSpin`, `resolveTurn`, `resolveRead` verdes | [ ] |
-| 2.3 | Run: salas, HP/oro, victoria/derrota | Tests de avance de run y fin de partida verdes | [ ] |
-| 2.4 | Tienda y loadout | Comprar mejora actualiza stats; sin oro no compra | [ ] |
-| 2.5 | Contrato de contenido + validador + generador Qwen4 | `content:check` valida bestiario; `content:gen` escribe JSON | [ ] |
-| 2.6 | UI: rodillos + combate | Se gira, se aplica daño y el enemigo contraataca | [ ] |
-| 2.7 | UI: lectura humano/agente + revelación | Decisión correcta/incorrecta altera la run y muestra la pista | [ ] |
-| 2.8 | UI: tienda + mapa + resumen de run | Run completa de principio a fin en pantalla | [ ] |
-| 2.9 | Persistencia de run + compartir | Recargar retoma la run; resumen compartible | [ ] |
+| 2.2 | Motor puro: rodillos + combate + lectura | Tests de `resolveSpin`, `resolveTurn`, `resolveRead` verdes | [x] |
+| 2.3 | Run: salas, HP/oro, victoria/derrota | Tests de avance de run y fin de partida verdes | [x] |
+| 2.4 | Tienda y loadout | Comprar mejora actualiza stats; sin oro no compra | [x] |
+| 2.5 | Contrato de contenido + validador + generador Qwen4 | `content:check` valida bestiario; `content:gen` escribe JSON | [x] |
+| 2.6 | UI: rodillos + combate | Se gira, se aplica daño y el enemigo contraataca | [x] |
+| 2.7 | UI: lectura humano/agente + revelación | Decisión correcta/incorrecta altera la run y muestra la pista | [x] |
+| 2.8 | UI: tienda + mapa + resumen de run | Run completa de principio a fin en pantalla | [x] |
+| 2.9 | Persistencia de run + compartir | Recargar retoma la run; resumen compartible | [x] |
 | 2.10 | Pulido móvil, a11y y deploy | Lighthouse ≥95 móvil; teclado; URL pública | [ ] |
 | 2.11 | E2E del flujo completo | Playwright: empezar → leer → combatir → morir/ganar | [ ] |
 
