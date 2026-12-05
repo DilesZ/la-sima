@@ -35,6 +35,30 @@ spoilear. Coste por visita: 0.
 | 1.12 | Pulido móvil y accesibilidad | Lighthouse ≥95 en móvil; navegable con teclado | [ ] |
 | 1.13 | E2E del flujo completo | Playwright: jugar → revelar → compartir | [ ] |
 
+## Hito 2 — La sima (roguelite de tragaperras)
+
+Producto: run roguelite de fantasía oscura. Cada encuentro es una «voz» que
+puede ser humana o un agente disfrazado. El jugador la lee, decide, y los
+rodillos resuelven el combate por turnos. Tienda entre salas. Muerte = fin de
+run. Contenido generado offline con Qwen4; sitio estático y gratis.
+
+> Hito 1 queda como legado técnico. 1.10–1.13 ya no aplican al producto actual
+> salvo las piezas reutilizables (build, a11y, deploy).
+
+| ID | Tarea | Aceptación | Estado |
+|---|---|---|---|
+| 2.1 | Diseño + ADR | ADR-0003 y Hito 2 en `PLAN.md` | [x] |
+| 2.2 | Motor puro: rodillos + combate + lectura | Tests de `resolveSpin`, `resolveTurn`, `resolveRead` verdes | [ ] |
+| 2.3 | Run: salas, HP/oro, victoria/derrota | Tests de avance de run y fin de partida verdes | [ ] |
+| 2.4 | Tienda y loadout | Comprar mejora actualiza stats; sin oro no compra | [ ] |
+| 2.5 | Contrato de contenido + validador + generador Qwen4 | `content:check` valida bestiario; `content:gen` escribe JSON | [ ] |
+| 2.6 | UI: rodillos + combate | Se gira, se aplica daño y el enemigo contraataca | [ ] |
+| 2.7 | UI: lectura humano/agente + revelación | Decisión correcta/incorrecta altera la run y muestra la pista | [ ] |
+| 2.8 | UI: tienda + mapa + resumen de run | Run completa de principio a fin en pantalla | [ ] |
+| 2.9 | Persistencia de run + compartir | Recargar retoma la run; resumen compartible | [ ] |
+| 2.10 | Pulido móvil, a11y y deploy | Lighthouse ≥95 móvil; teclado; URL pública | [ ] |
+| 2.11 | E2E del flujo completo | Playwright: empezar → leer → combatir → morir/ganar | [ ] |
+
 ## Backlog (sin priorizar)
 - Modo 2: "Demuestra que eres humano" (interrogatorio inverso).
 - Archivo de días anteriores.

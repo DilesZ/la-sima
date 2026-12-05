@@ -4,49 +4,57 @@ _Actualizar al cerrar cada sesión. Es la memoria entre sesiones._
 
 ## Estado
 - Fecha: 2026-12-05
-- Hito activo: **1 — El último humano**
+- Hito activo: **2 — La sima (roguelite de tragaperras)**
 - Servidor: arriba en `http://127.0.0.1:8080/v1`, alias `qwen4-35b-a3b`, 32K
 - Modelo: `models/Qwen4-35B-A3B-GGUF` (UD-IQ3_XXS + mmproj-BF16)
-- App: `app/` — MVP jugable. `npm run dev` en `http://localhost:5173`
+- App: `app/` — en transición del puzzle diario al roguelite
+- Deploy: config Vercel lista (`app/vercel.json`); repo git sin remoto todavía
+
+## Verificación de Qwen4 (2026-12-05)
+- JSON forzado por `json_schema`: **0 errores de parseo** en 4 tandas.
+- Razonamiento desactivado (`enable_thinking: false`) obligatorio.
+- Velocidad: 25–35 tok/s generando contenido; 47 tok/s escribiendo código.
+- Tanda segura: **4–6 elementos**; 12 en una vez supera ~60 s (reloj, no modelo).
+- Calidad: posts humanos con detalles concretos; roguelite evocador y balanceado;
+  código TS correcto a la primera. **Usable para contenido y código.**
 
 ## Hecho
 - [x] 0.1 Servidor arriba; `/v1/models` responde y un chat devuelve texto
-- [x] 0.3 Proyecto definido: "El último humano" → `docs/ARCHITECTURE.md`
+- [x] 0.3 Proyecto definido → `docs/ARCHITECTURE.md`
 - [x] 0.4 Comandos build/test/lint documentados en `AGENTS.md`
-- [x] 1.1 Toolchain: Vite 8 + React 19 + TS + Tailwind 4 + Vitest
-- [x] 1.2 Contrato de contenido + validador (12 posts, 6 humanos de ejemplo)
-- [x] 1.3 Tokens de diseño: negro, verde ácido, serif editorial, mono para metadata
-- [x] 1.4 `score`, `share`, `storage`, carga del día (19 tests)
-- [x] 1.5–1.8 Feed, voto, revelación con pistas, rangos y grid compartible
-- [x] 1.9 Persistencia del día y racha (recargar no permite repetir)
-- [x] Verificado en navegador: 12 posts → marcar → enviar → 6/12 Observador →
-      grid → "copiado ✓". Sin errores de consola.
-- [x] ADR-0002: estático, sin backend, Cloudflare Pages
+- [x] 1.1–1.9 Puzzle diario jugable (feed, voto, revelación, racha, share)
+- [x] 2.1 Pivote a roguelite: ADR-0003 + Hito 2 en `PLAN.md`
+- [x] Deploy preparado: `app/vercel.json` + sección en `README.md`
+- [x] Verificación de usabilidad de Qwen4 (contenido y código)
 
 ## Siguiente
-- [ ] 0.2 Medir prefill/decode reales con `scripts/bench.ps1`
-- [ ] 1.10 Pipeline de generación con Qwen4 (7 días)
-- [ ] 1.11 SEO/meta/OG + deploy en Cloudflare Pages
-- [ ] 1.12 Pulido móvil y accesibilidad
-- [ ] 1.13 E2E con Playwright
+- [ ] 2.2 Motor puro: `resolveSpin`, `resolveTurn`, `resolveRead` + tests
+- [ ] 2.3 Run: salas, HP/oro, victoria/derrota + tests
+- [ ] 2.4 Tienda y loadout + tests
+- [ ] 2.5 Contrato de contenido + validador + generador Qwen4
+- [ ] 2.6–2.9 UI del roguelite, persistencia y share
+- [ ] 2.10–2.11 Pulido, deploy y E2E
 
 ## Mediciones
 | Fecha | Ctx | Prefill tok/s | Decode tok/s | Notas |
 |---|---|---|---|---|
-| 2026-12-05 | 32768 | 29,4* | 29,1 | 16 tokens, MTP. Prefill dominado por overhead; bench real pendiente (0.2) |
+| 2026-12-05 | 32768 | 29,4* | 29,1 | 16 tokens, MTP. Prefill dominado por overhead |
+| 2026-12-05 | 32768 | 108,7 | 25,7–47,1 | Contenido y código con JSON-schema, sin thinking |
 
 | Build | JS | CSS | Tests |
 |---|---|---|---|
 | prod | 235 KB (74,8 KB gzip) | 15,9 KB (4,1 KB gzip) | 22 verdes |
 
 ## Dudas abiertas
-- **Cuello de botella = contenido.** ¿Qwen4 redacta también los posts "humanos"
-  o los escribe/edita una persona? Un modelo imitando humanidad puede oler a IA.
-  Propuesta: Qwen4 genera los agentes; los humanos se escriben/curan a mano.
-- Nombre definitivo y dominio. Provisional: "El último humano" /
-  `elultimohumano.pages.dev` (la URL del share es un placeholder).
-- ¿Rango por puntuación o percentil? Sin backend no hay percentil real → rangos.
+- **Legibilidad de la pista.** Si el `tell` no permite razonar, el juego es azar.
+  Hay que validar que las pistas distinguen de verdad humanos de agentes.
+- Equilibrio inicial: HP 12, dado 3/escudo 2/moneda 1/poción 2, reliquia x2.
+  Se ajustará con tests y playtesting.
+- Nombre del roguelite. Provisional: «El último humano: la sima».
+- Dominio y hosting final (Vercel para empezar; Cloudflare Pages si hay picos).
 
 ## Decisiones
 - ADR-0001: estado externalizado y tareas de un commit
 - ADR-0002: sitio estático, contenido horneado, hosting gratuito
+- ADR-0003: roguelite de tragaperras; rodillos + turnos + tienda, sin reflejos;
+  fantasía oscura con capa «detecta al agente»; Qwen4 offline
