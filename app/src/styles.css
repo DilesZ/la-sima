@@ -61,8 +61,27 @@
     animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
+  @keyframes pop {
+    0% {
+      transform: scale(0.55);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-pop {
+    animation: pop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .animate-rise {
+    .animate-rise,
+    .animate-pop {
       animation: none;
     }
   }

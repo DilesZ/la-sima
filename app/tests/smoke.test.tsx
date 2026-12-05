@@ -2,14 +2,15 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import App from "../src/App";
 
-describe("home", () => {
+describe("portada", () => {
   it("muestra el título del juego", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("El último");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("sima");
   });
 
-  it("invita a jugar con doce publicaciones", () => {
+  it("invita a descender y explica la run", () => {
     render(<App />);
-    expect(screen.getByText(/doce publicaciones/i)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /descender/i })).toBeTruthy();
+    expect(screen.getByText(/8 salas/i)).toBeTruthy();
   });
 });

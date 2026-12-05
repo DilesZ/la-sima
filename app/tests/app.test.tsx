@@ -3,32 +3,29 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "../src/App";
 
-describe("partida", () => {
+describe("run", () => {
   beforeEach(() => localStorage.clear());
 
-  it("muestra las 12 publicaciones del día", () => {
-    render(<App />);
-    expect(screen.getAllByRole("article")).toHaveLength(12);
-  });
-
-  it("no permite enviar hasta marcar las 12", () => {
-    render(<App />);
-    const submit = screen.getByRole("button", { name: /faltan 12/i });
-    expect(submit).toBeDisabled();
-    expect(screen.getByText("0/12 marcados")).toBeTruthy();
-  });
-
-  it("marca un post y permite desmarcarlo", async () => {
+  it("arranca una run y muestra un encuentro", async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const firstHuman = screen.getAllByRole("button", { name: /Marcar como humano/i })[0];
-    await user.click(firstHuman);
-    expect(firstHuman).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("1/12 marcados")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: /descender/i }));
 
-    await user.click(firstHuman);
-    expect(firstHuman).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByText("0/12 marcados")).toBeTruthy();
+    expect(screen.getByText(/encuentro/i)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /humano/i })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /agente/i })).toBeTruthy();
+  });
+
+  it("tras leer, abre combate o revelación", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole("button", { name: /descender/i }));
+    await user.click(screen.getByRole("button", { name: /agente/i }));
+
+    const spin = screen.queryByRole("button", { name: /girar/i });
+    const next = screen.queryByRole("button", { name: /continuar/i });
+    expect(spin ?? next).toBeTruthy();
   });
 });
