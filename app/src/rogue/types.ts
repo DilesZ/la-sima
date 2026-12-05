@@ -24,7 +24,7 @@ export type ShopItem = {
   id: string;
   name: string;
   desc: string;
-  kind: "reel" | "heal" | "max-hp" | "forge";
+  kind: "reel" | "heal" | "max-hp";
   cost: number;
   power: number;
   reel?: Reel;
