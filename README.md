@@ -20,6 +20,23 @@ curl.exe http://127.0.0.1:8080/v1/models
 El modelo queda expuesto en `http://127.0.0.1:8080/v1` con alias
 `qwen4-35b-a3b`. `opencode.json` ya lo declara como provider `qwen4-local`.
 
+## La app
+
+El juego vive en `app/`. Es una SPA estática: sin backend, sin APIs, sin coste
+por visita.
+
+```powershell
+cd app
+npm install
+npm run dev            # http://localhost:5173
+npm test               # 22 tests
+npm run build          # genera dist/ (~75 KB gzip de JS)
+npm run content:check  # valida los JSON de contenido
+```
+
+Hoy incluye un día de ejemplo (`app/content/2026-12-05.json`) con 12
+publicaciones, 6 humanos, pistas de revelación, racha y grid compartible.
+
 ## Estructura
 
 | Ruta | Para qué |

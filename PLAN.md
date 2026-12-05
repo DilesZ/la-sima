@@ -22,14 +22,14 @@ spoilear. Coste por visita: 0.
 | ID | Tarea | Aceptación | Estado |
 |---|---|---|---|
 | 1.1 | Toolchain: Vite + React + TS + Tailwind + Vitest | `npm test` verde y `npm run build` genera `dist/` | [x] |
-| 1.2 | Contrato de contenido + validador | `npm run content:check` falla con un JSON inválido y pasa con el de ejemplo | [ ] |
-| 1.3 | Tokens de diseño + shell visual | La home renderiza con paleta, tipografía y header definitivos | [ ] |
-| 1.4 | Lógica de juego y puntuación (pura) | Tests de `score` y `share` verdes | [ ] |
-| 1.5 | `PostCard` + `Feed` con 12 posts de ejemplo | Renderiza 12 tarjetas desde JSON | [ ] |
-| 1.6 | Voto + estado con `useReducer` | Marcar/desmarcar 12 posts actualiza el contador | [ ] |
-| 1.7 | Revelación + pistas + rangos | Al enviar, cada post muestra acierto/fallo y su `tell` | [ ] |
-| 1.8 | Grid compartible + Web Share API | Copiar y compartir producen el texto exacto (test) | [ ] |
-| 1.9 | Persistencia diaria y racha | Recargar no permite repetir; la racha persiste | [ ] |
+| 1.2 | Contrato de contenido + validador | `npm run content:check` falla con un JSON inválido y pasa con el de ejemplo | [x] |
+| 1.3 | Tokens de diseño + shell visual | La home renderiza con paleta, tipografía y header definitivos | [x] |
+| 1.4 | Lógica de juego y puntuación (pura) | Tests de `score` y `share` verdes | [x] |
+| 1.5 | `PostCard` + `Feed` con 12 posts de ejemplo | Renderiza 12 tarjetas desde JSON | [x] |
+| 1.6 | Voto + estado con `useReducer` | Marcar/desmarcar 12 posts actualiza el contador | [x] |
+| 1.7 | Revelación + pistas + rangos | Al enviar, cada post muestra acierto/fallo y su `tell` | [x] |
+| 1.8 | Grid compartible + Web Share API | Copiar y compartir producen el texto exacto (test) | [x] |
+| 1.9 | Persistencia diaria y racha | Recargar no permite repetir; la racha persiste | [x] |
 | 1.10 | Pipeline de generación con Qwen4 (7 días) | `npm run content:gen` escribe 7 JSON válidos | [ ] |
 | 1.11 | SEO, meta/OG y deploy | URL pública en Cloudflare Pages con preview OG | [ ] |
 | 1.12 | Pulido móvil y accesibilidad | Lighthouse ≥95 en móvil; navegable con teclado | [ ] |
