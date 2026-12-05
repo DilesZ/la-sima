@@ -23,7 +23,10 @@ export function createRun(over: Partial<Run> = {}): Run {
 }
 
 /** Marca la sala actual como superada; gana al salir de la última. */
-export function clearRoom(run: Run, roomCount = RUN_DEFAULTS.rooms): Run {
+export function clearRoom(
+  run: Run,
+  roomCount: number = RUN_DEFAULTS.rooms,
+): Run {
   if (run.status !== "playing") return run;
   const room = run.room + 1;
   return { ...run, room, status: room >= roomCount ? "won" : "playing" };
