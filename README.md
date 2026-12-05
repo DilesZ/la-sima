@@ -29,13 +29,18 @@ por visita.
 cd app
 npm install
 npm run dev            # http://localhost:5173
-npm test               # 22 tests
-npm run build          # genera dist/ (~75 KB gzip de JS)
+npm test               # 58 tests
+npm run build          # genera dist/ (~76 KB gzip de JS)
 npm run content:check  # valida los JSON de contenido
+npm run content:gen:rogue -- --dry  # regenera el bestiario con Qwen4 y valida
 ```
 
-Hoy incluye un día de ejemplo (`app/content/2026-12-05.json`) con 12
-publicaciones, 6 humanos, pistas de revelación, racha y grid compartible.
+El juego es un roguelite de tragaperras: 8 salas, cada una con una voz que
+puede ser humana o un agente disfrazado. Lees, decides, y si hay combate los
+rodillos resuelven el turno. Tienda entre salas y run persistida en el
+navegador. Todo el contenido está horneado en `app/content/rogue/bestiary.json`
+(generado offline con Qwen4). El puzzle diario anterior queda en el historial
+de git.
 
 ## Desplegar (GitHub + Vercel, gratis)
 
@@ -43,10 +48,13 @@ El build es estático: cualquier host sirve. Para empezar, GitHub (código) +
 Vercel (hosting con auto-deploy y previews de cada PR).
 
 ```powershell
-# 1. Crea un repo vacío en github.com/new y conéctalo
-git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
-git push -u origin main
+# 1. Crea el repo y sube el código (GitHub CLI)
+gh auth login
+gh repo create TU-REPO --public --source . --remote origin --push
 ```
+
+O a mano: crea un repo vacío en github.com/new y luego
+`git remote add origin ...` + `git push -u origin main`.
 
 En Vercel → **Add New Project** → importa el repo y ajusta:
 
