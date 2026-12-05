@@ -11,6 +11,14 @@ const REEL_ICON: Record<Reel, string> = {
   reliquia: "🔮",
 };
 
+const REEL_NAME: Record<Reel, string> = {
+  daga: "daga",
+  escudo: "escudo",
+  moneda: "moneda",
+  pocion: "poción",
+  reliquia: "reliquia",
+};
+
 function HpBar({
   hp,
   maxHp,
@@ -223,6 +231,10 @@ function Battle({ g }: { g: Rogue }) {
             return (
               <div
                 key={i}
+                role="img"
+                aria-label={
+                  rolling ? "girando" : reel ? REEL_NAME[reel] : "rodillo pendiente"
+                }
                 className={`grid h-24 place-items-center rounded-xl border text-5xl ${
                   rolling
                     ? "border-line bg-ink-3"
@@ -277,6 +289,7 @@ function Reveal({ g }: { g: Rogue }) {
   return (
     <section className="animate-rise">
       <div
+        role="status"
         className={`rounded-2xl border p-6 ${
           good ? "border-human/30 bg-human/[0.05]" : "border-agent/30 bg-agent/[0.05]"
         }`}
