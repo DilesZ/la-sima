@@ -18,6 +18,10 @@ venv/
 node_modules/
 dist/
 build/
+coverage/
+.vite/
+.wrangler/
+*.tsbuildinfo
 
 # Entorno
 .env
