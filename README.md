@@ -37,6 +37,32 @@ npm run content:check  # valida los JSON de contenido
 Hoy incluye un día de ejemplo (`app/content/2026-12-05.json`) con 12
 publicaciones, 6 humanos, pistas de revelación, racha y grid compartible.
 
+## Desplegar (GitHub + Vercel, gratis)
+
+El build es estático: cualquier host sirve. Para empezar, GitHub (código) +
+Vercel (hosting con auto-deploy y previews de cada PR).
+
+```powershell
+# 1. Crea un repo vacío en github.com/new y conéctalo
+git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
+git push -u origin main
+```
+
+En Vercel → **Add New Project** → importa el repo y ajusta:
+
+| Ajuste | Valor |
+|---|---|
+| Root Directory | `app` |
+| Framework Preset | Vite (automático) |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+Cada `git push` a `main` redespliega solo. `app/vercel.json` fija caché
+inmutable para los assets con hash y cabeceras de seguridad básicas.
+
+**Aviso de ancho de banda:** Vercel Hobby incluye 100 GB/mes; Cloudflare Pages
+no cobra ancho de banda. Si el sitio se viraliza, migrar es mover un JSON.
+
 ## Estructura
 
 | Ruta | Para qué |
