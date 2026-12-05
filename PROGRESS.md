@@ -8,7 +8,8 @@ _Actualizar al cerrar cada sesión. Es la memoria entre sesiones._
 - Servidor: arriba en `http://127.0.0.1:8080/v1`, alias `qwen4-35b-a3b`, 32K
 - Modelo: `models/Qwen4-35B-A3B-GGUF` (UD-IQ3_XXS + mmproj-BF16)
 - App: `app/` — en transición del puzzle diario al roguelite
-- Deploy: config Vercel lista (`app/vercel.json`); repo git sin remoto todavía
+- Deploy: repo público en `https://github.com/DilesZ/la-sima`; Vercel pendiente
+  (Root Directory = `app`)
 
 ## Verificación de Qwen4 (2026-12-05)
 - JSON forzado por `json_schema`: **0 errores de parseo** en 4 tandas.
